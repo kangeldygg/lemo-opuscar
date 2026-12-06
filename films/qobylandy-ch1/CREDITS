@@ -1,0 +1,9 @@
+Қобыланды · 1-тарау — motion manga
+
+Story, characters, page art and lettering: the author of «Қобыланды» (the user's own manga, chapter 1 pages),
+re-printed as screentone by code. Russian translations: the author's page script.
+Voices: Piper TTS with the ISSAI KazakhTTS voices (kk_KZ-issai-high), Institute of Smart Systems and AI,
+  Nazarbayev University — CC BY 4.0 — https://huggingface.co/rhasspy/piper-voices (kk/kk_KZ/issai/high)
+Fonts: Noto Serif, Noto Sans — Google, SIL Open Font License 1.1 (fonts.google.com)
+Score and sound effects: synthesised in code (plucked-string waveguide, synth drone and drum, procedural foley).
+Style and tools: lemo-opuscar library (see its LICENSE).
