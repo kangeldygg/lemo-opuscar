@@ -1,0 +1,42 @@
+{
+ "_note": "Per-line acting: emotion (neutral, happy, sad, angry, fear, surprise) and pace (1 = normal, >1 slower). Index = line order in voice/voice.json.",
+ "cast": {
+  "narr":    {"who": "old Qobylandy, 1781, tells it to Musa", "spk": "M2", "semis": -2, "pace": 1.12},
+  "buqar":   {"who": "Buqar zhyrau, old singer, declaims", "spk": "M1", "semis": -3, "pace": 1.18},
+  "father":  {"who": "Toqtarbay, smith, warm and calm", "spk": "M1", "semis": 0, "pace": 1.04},
+  "boy":     {"who": "Qobylandy, about ten", "spk": "F1", "semis": 3, "pace": 0.98},
+  "musa":    {"who": "Musa, teenage listener in 1781", "spk": "M2", "semis": 4, "pace": 1.0},
+  "mother":  {"who": "Aybike, mother", "spk": "F1", "semis": 0, "pace": 1.04},
+  "bota":    {"who": "Botakoz, little sister", "spk": "F1", "semis": 6, "pace": 0.95},
+  "kids":    {"who": "village boys", "spk": "M2", "semis": 6, "pace": 0.95},
+  "seit":    {"who": "Seit, old aqsaqal", "spk": "M2", "semis": -3, "pace": 1.15},
+  "ali":     {"who": "Ali, merchant from Turkistan, nervous", "spk": "M1", "semis": 2, "pace": 0.96},
+  "warrior": {"who": "a warrior's battle cry", "spk": "M1", "semis": -2, "pace": 1.0},
+  "crowd":   {"who": "men in the crowd", "spk": "M2", "semis": 1, "pace": 1.0}
+ },
+ "lines": {
+  "0": ["sad", 1.15], "1": ["sad", 1.1], "2": ["neutral", 1.05], "3": ["sad", 1.05],
+  "4": ["neutral", 1.15], "5": ["sad", 1.2], "6": ["happy", 1.05], "7": ["surprise", 1.0], "8": ["angry", 1.0],
+  "9": ["neutral", 1.05], "10": ["sad", 1.15], "11": ["surprise", 1.0], "12": ["surprise", 1.0], "13": ["sad", 1.2],
+  "14": ["neutral", 1.05], "15": ["neutral", 1.05],
+  "16": ["happy", 1.0], "17": ["angry", 0.95], "18": ["happy", 1.0], "19": ["fear", 0.95], "20": ["angry", 0.95],
+  "21": ["happy", 1.0], "22": ["happy", 0.95], "23": ["happy", 0.95], "24": ["angry", 0.95], "25": ["happy", 0.95],
+  "26": ["angry", 0.95], "27": ["happy", 0.95], "28": ["angry", 1.0], "29": ["angry", 1.1], "30": ["surprise", 1.0],
+  "31": ["angry", 1.0], "32": ["happy", 0.95], "33": ["sad", 1.1], "34": ["neutral", 1.05], "35": ["sad", 1.05],
+  "36": ["angry", 1.0], "37": ["neutral", 1.05], "38": ["neutral", 1.08], "39": ["fear", 1.05], "40": ["neutral", 1.05],
+  "41": ["sad", 1.05], "42": ["neutral", 1.05], "43": ["neutral", 1.05], "44": ["neutral", 1.05], "45": ["happy", 1.05],
+  "46": ["angry", 1.0], "47": ["happy", 1.05], "48": ["happy", 1.05], "49": ["happy", 1.1], "50": ["surprise", 1.0],
+  "51": ["happy", 1.05], "52": ["sad", 1.05], "53": ["surprise", 1.1], "54": ["happy", 0.98], "55": ["fear", 1.0],
+  "56": ["neutral", 1.15], "57": ["happy", 1.12], "58": ["neutral", 1.1], "59": ["neutral", 1.12], "60": ["angry", 0.98],
+  "61": ["happy", 1.05], "62": ["surprise", 1.05], "63": ["happy", 1.05], "64": ["neutral", 1.15], "65": ["happy", 1.05],
+  "66": ["surprise", 1.0], "67": ["happy", 1.08], "68": ["sad", 1.1], "69": ["neutral", 1.05], "70": ["neutral", 1.05],
+  "71": ["surprise", 1.0], "72": ["happy", 1.05], "73": ["neutral", 1.05], "74": ["neutral", 1.05], "75": ["sad", 1.1],
+  "76": ["sad", 1.1], "77": ["fear", 1.08], "78": ["neutral", 1.05], "79": ["fear", 0.96], "80": ["neutral", 1.1],
+  "81": ["fear", 0.98], "82": ["happy", 1.1], "83": ["neutral", 1.12], "84": ["fear", 1.1], "85": ["happy", 1.05],
+  "86": ["fear", 1.0], "87": ["fear", 1.05], "88": ["neutral", 1.05], "89": ["neutral", 1.0], "90": ["fear", 1.05],
+  "91": ["angry", 1.0], "92": ["fear", 0.98], "93": ["fear", 1.1], "94": ["fear", 1.05], "95": ["fear", 1.0],
+  "96": ["fear", 1.08], "97": ["fear", 1.12], "98": ["fear", 1.1], "99": ["angry", 1.15],
+  "100": ["neutral", 1.05], "101": ["surprise", 1.0], "102": ["sad", 1.1], "103": ["sad", 1.15], "104": ["sad", 1.2],
+  "105": ["fear", 1.0], "106": ["sad", 1.15], "107": ["sad", 1.15], "108": ["neutral", 1.1], "109": ["neutral", 1.05]
+ }
+}

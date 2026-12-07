@@ -2,6 +2,8 @@
 // One source of truth: timeline.json (timeline.py). World = the pages laid side by side; the camera reads them panel by panel.
 import { X, W, H, PAPER, INK, ACC, clamp, lerp, seg, eo, eio, back, rng, boil, focus, sfx, reg, TX, HITS, shake } from './kit.js';
 
+const Q = new URLSearchParams(location.search);
+const COLOR = Q.get('bw') !== '1';             // colour pages by default; ?bw=1 = the screentone print
 const T = await (await fetch('timeline.json')).json();
 const VERT = H > W;
 const GAP = 150;                       // paper between two pages in the world
@@ -12,7 +14,7 @@ const BEATS = [];
 PG.forEach((p, pi) => p.beats.forEach(b => BEATS.push({ ...b, page: pi })));
 BEATS.forEach(b => { if (b.hit) HITS.push([b.t0 + .12, b.hit]); });
 const IMG = {};
-await Promise.all(PG.map(p => new Promise(r => { const im = new Image(); im.onload = () => { IMG[p.key] = im; r(); }; im.onerror = () => { console.error('missing page', p.key); r(); }; im.src = `img/pages/${p.key}.png`; })));
+await Promise.all(PG.map(p => new Promise(r => { const im = new Image(); im.onload = () => { IMG[p.key] = im; r(); }; im.onerror = () => { console.error('missing page', p.key); r(); }; im.src = COLOR ? `img/color/${p.key}.jpg` : `img/pages/${p.key}.png`; })));
 
 const FIT = VERT ? .94 : .88, ZMAX = VERT ? 1.25 : 1.15;
 // the camera target of a beat: its panel, fitted to the frame
