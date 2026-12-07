@@ -21,7 +21,7 @@ const mm = (A, B) => [A[0] * B[0] + A[2] * B[1], A[1] * B[0] + A[3] * B[1], A[0]
 let FIG = [1, 0, 0, 1, 0, 0];
 const ap = (A, x, y) => [A[0] * x + A[2] * y + A[4], A[1] * x + A[3] * y + A[5]];
 const put = (M0, pc) => { const M = mm(FIG, M0); tr.save(); tr.setTransform(...M); tr.globalCompositeOperation = "multiply"; drawPiece(tr, pc); tr.restore(); };
-const pin = (x, y, r = 3.4) => { const [X, Y] = ap(FIG, x, y); tr.save(); tr.setTransform(1, 0, 0, 1, 0, 0); rivet(tr, X, Y, r * FIG[0]); tr.restore(); };
+const pin = (x, y, r = 3.4) => { const [X, Y] = ap(FIG, x, y); tr.save(); tr.setTransform(1, 0, 0, 1, 0, 0); rivet(tr, X, Y, r * Math.abs(FIG[0])); tr.restore(); };
 
 // ================= Тоқтарбай (faces right): wide trapezoid, apron with ram-horn carving, open-cut face, soot taqiya
 const F = {};
@@ -198,6 +198,63 @@ function ridgeFrame(t) {
   rods([[[1292, 330], [1420, 1200]], [[700, 820], [560, 1200]]]);
   return { lamps: [[1560, 200, .8, 1.1], [700, 700, .35, .6]], expo: 1.05, amb: .14, sigB: 560, sigC: 120, bloom: .42, vign: .75, sat: 1.05, contrast: .18, lcol: [.86, .82, .9] };
 }
-const FR = { forge, ridge: ridgeFrame };
+
+// ================= model sheet: the family (Қобыланды with and without the wolf tymaq, Тоқтарбай, Айбике)
+B.tymaq = piece([-60, -120, 50, 20], g => {
+  const fur = q => smooth(q, [[-46, -40], [-44, -84], [-24, -110], [6, -114], [30, -96], [40, -60], [34, -34], [0, -46]]);
+  fill(g, K.wolf, fur); within(g, fur, () => { for (let k = 0; k < 16; k++) cutTaper(g, [[-40 + k * 5, -50 - (k % 3) * 6], [-38 + k * 5, -76 - (k % 4) * 6], [-36 + k * 5, -96]], 1.6); }); ink(g, 2, fur);
+  for (const [x0, x1] of [[-50, -30], [20, 38]]) { const fl = q => smooth(q, [[x0, -44], [x1, -44], [x1 + 2, 6], [x0 + 6, 14], [x0 - 2, -10]]); fill(g, K.wolf, fl); within(g, fl, () => { for (let k = 0; k < 4; k++) cutTaper(g, [[x0 + 4 + k * 4, -36], [x0 + 5 + k * 4, 0]], 1.3); }); ink(g, 1.8, fl); }
+  for (const x of [-30, 14]) { const ear = q => poly(q, [[x - 8, -100], [x + 2, -130], [x + 12, -100]]); fill(g, K.wolf, ear); cutLine(g, 1.2, q => { q.moveTo(x + 2, -122); q.lineTo(x + 2, -104); }); ink(g, 1.6, ear); }
+}, { seed: 26 });
+const A = {};
+A.head = piece([-44, -100, 44, 20], g => {
+  const face = [[2, 8], [-10, 8], [-20, -2], [-28, -12], [-30, -22], [-28, -28], [-33, -34], [-29, -40], [-30, -52], [-20, -64], [0, -70], [16, -66], [26, -50], [28, -28], [22, -8]];
+  fill(g, K.skin, q => smooth(q, face));
+  cut(g, q => smooth(q, [[-2, 2], [-12, 0], [-20, -12], [-24, -26], [-22, -42], [-14, -56], [2, -60], [14, -46], [16, -22]]));
+  ink(g, 2, q => smooth(q, face));
+  ink(g, 2.2, q => { q.moveTo(-12, -46); q.quadraticCurveTo(-20, -50, -27, -45); });
+  ink(g, 1.3, q => { q.moveTo(-14, -40); q.quadraticCurveTo(-20, -42, -25, -38); }); g.beginPath(); g.arc(-20, -38, 2.2, 0, 7); g.fillStyle = K.ink; g.fill();
+  ink(g, 1.4, q => { q.moveTo(-28, -32); q.lineTo(-33, -24); q.lineTo(-28, -22); });
+  ink(g, 1.6, q => { q.moveTo(-24, -12); q.quadraticCurveTo(-18, -8, -12, -12); });
+  const scarf = q => smooth(q, [[-34, -46], [-30, -76], [-8, -94], [22, -90], [40, -66], [42, -20], [36, 20], [14, 26], [20, -10], [22, -46], [6, -66], [-16, -64]]);
+  fill(g, K.white, scarf); within(g, scarf, () => { hornRow(g, -20, 30, -78, 7, 1); beadLine(g, -28, -62, 30, -64, 1.2, 5); }); ink(g, 2, scarf);
+}, { seed: 61 });
+A.dress = piece([-70, -150, 70, 200], g => {
+  const d = q => smooth(q, [[-30, -140], [30, -140], [44, -80], [50, 20], [64, 180], [-64, 180], [-50, 20], [-44, -80]]);
+  fill(g, K.madder, d); within(g, d, () => { for (let k = 0; k < 8; k++) cutLine(g, 1, q => { q.moveTo(-40 + k * 11, -120); q.quadraticCurveTo(-46 + k * 13, 60, -60 + k * 17, 176); }); hornRow(g, -50, 56, 150, 10, 1.2); beadLine(g, -60, 132, 60, 132, 1.4, 6); }); ink(g, 2.2, d);
+  ink(g, 4, q => { q.moveTo(-46, -40); q.lineTo(46, -40); }, K.white);
+}, { seed: 62 });
+function boyStand(x, y, k, tym) {
+  FIG = [-k, 0, 0, k, x, y]; const ty = -118;
+  put(M(-10, ty, .04), B.leg); put(M(14, ty, -.06), B.leg);
+  put(M(0, ty), B.torso); put(M(-14, ty - 92, .12), B.arm);
+  put(M(0, ty - 98), B.head); if (tym) put(M(0, ty - 98), B.tymaq);
+  put(M(18, ty - 88, -.12), B.arm);
+  for (const [a, b] of [[0, ty - 98], [-14, ty - 92], [18, ty - 88], [-10, ty], [14, ty]]) pin(a, b);
+  FIG = [1, 0, 0, 1, 0, 0];
+}
+function fatherStand(x, y, k) {
+  FIG = [k, 0, 0, k, x, y]; const ty = -190;
+  put(M(30, ty - 120, -.15), F.ua); put(M(30 + Math.sin(.15) * 66, ty - 120 + Math.cos(.15) * 66, -.1), F.fa);
+  put(M(-16, ty, .05), F.leg); put(M(18, ty, -.05), F.leg); put(M(0, ty), F.torso); put(M(6, ty - 142), F.head);
+  put(M(-20, ty - 122, .12), F.ua); const ex = -20 - Math.sin(.12) * 66, ey = ty - 122 + Math.cos(.12) * 66; put(M(ex, ey, .05), F.fa);
+  const wx = ex - Math.sin(.05) * 60, wy = ey + Math.cos(.05) * 60; put(M(wx, wy, 0), F.hammer); put(M(wx, wy, 0), F.hand);
+  for (const [a, b] of [[6, ty - 142], [-16, ty], [18, ty], [-20, ty - 122], [30, ty - 120], [ex, ey]]) pin(a, b);
+  FIG = [1, 0, 0, 1, 0, 0];
+}
+function motherStand(x, y, k) {
+  FIG = [-k, 0, 0, k, x, y];
+  put(M(0, -180), A.dress); put(M(-4, -320), A.head); put(M(-20, -306, .5), B.arm); put(M(22, -300, -.2), B.arm);
+  pin(-4, -320); pin(-20, -306); pin(22, -300);
+  FIG = [1, 0, 0, 1, 0, 0];
+}
+function sheet() {
+  tr.setTransform(1, 0, 0, 1, 0, 0); tr.globalCompositeOperation = 'source-over'; tr.filter = 'none'; tr.fillStyle = '#fff'; tr.fillRect(0, 0, W, H); fr.clearRect(0, 0, W, H);
+  boyStand(330, 900, 1.9, false); boyStand(720, 900, 1.9, true); fatherStand(1180, 900, 1.6); motherStand(1620, 900, 1.6);
+  fr.font = '600 34px serif'; fr.fillStyle = 'rgba(30,18,10,.85)'; fr.textAlign = 'center';
+  for (const [x, t1, t2] of [[330, 'Қобыланды, 11', 'үйде, айдармен'], [720, 'Қобыланды, 11', 'қасқыр тымақпен'], [1180, 'Тоқтарбай ұста', '≈42'], [1620, 'Айбике', 'анасы']]) { fr.fillText(t1, x, 990); fr.font = 'italic 500 26px serif'; fr.fillText(t2, x, 1030); fr.font = '600 34px serif'; }
+  return { lamps: [[520, 380, .8, 1], [1400, 380, .8, 1]], expo: 1.0, amb: .28, sigB: 800, sigC: 160, bloom: .3, vign: .45, sat: 1.1, contrast: .14 };
+}
+const FR = { forge, ridge: ridgeFrame, sheet };
 window.render = t => { const o = FR[qs.get('f') || 'forge'](t); GL.render(trc, frc, { cam: [960, 540, 1], time: t, ...o }); };
 window.DUR = 1; window.READY = true;
